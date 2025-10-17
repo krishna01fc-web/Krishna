@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — FaebCrunch</title>
+  <style>
+    /* Your existing CSS */
+    * {margin:0;padding:0;box-sizing:border-box;}
+    body {font-family:"Arial",sans-serif;background-color:#f5faff;color:#222;}
+    header {display:flex;justify-content:space-between;align-items:center;padding:15px 40px;background:#fff;border-bottom:1px solid #e0e0e0;}
+    header .logo img {height:50px;}
+    header nav a {margin-left:25px;text-decoration:none;color:#333;font-weight:500;}
+    header nav a:hover {color:#4cb050;}
+    .contact-section {display:flex;justify-content:center;align-items:flex-start;padding:60px 40px;gap:40px;flex-wrap:wrap;}
+    .contact-left {max-width:450px;flex:1;}
+    .contact-left h1 {font-size:32px;color:#111;margin-bottom:20px;}
+    .contact-left p {font-size:16px;color:#555;margin-bottom:30px;line-height:1.5;}
+    .contact-left img {width:100%;max-width:400px;}
+    .contact-form-wrapper {flex:1;max-width:500px;background:#fff;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.1);padding:40px 30px;color:#333;}
+    .contact-form-wrapper h2 {text-align:center;font-size:22px;margin-bottom:25px;color:#111;}
+    form {display:flex;flex-direction:column;gap:15px;}
+    .form-row {display:flex;gap:15px;}
+    .form-group {flex:1;display:flex;flex-direction:column;}
+    input,textarea {width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:14px;color:#333;background:#fff;outline:none;transition:border-color 0.3s ease;}
+    input:focus,textarea:focus {border-color:#4cb050;}
+    textarea {resize:none;height:100px;}
+    .checkbox {display:flex;align-items:center;gap:10px;font-size:14px;color:#555;}
+    .checkbox input {width:18px;height:18px;}
+    button {background-color:#4cb050;color:#fff;border:none;padding:14px;border-radius:8px;font-size:16px;cursor:pointer;transition:all 0.3s ease;font-weight:600;}
+    button:hover {background-color:#3b8d42;}
+    footer {background-color:#e6f2fb;padding:25px 40px;text-align:center;color:#333;font-size:14px;}
+    footer .footer-logo img {height:40px;margin-bottom:10px;}
+    footer .footer-links {margin-top:12px;}
+    footer .footer-links a {color:#333;text-decoration:none;margin:0 10px;}
+    footer .footer-links a:hover {color:#4cb050;}
+    @media (max-width:900px){.contact-section{flex-direction:column;padding:40px 20px;}.contact-left,.contact-form-wrapper{max-width:100%;}.form-row{flex-direction:column;}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <a href="/"><img src="https://faebcrunch.com/images/fc-logo-header.png" alt="FaebCrunch Logo" /></a>
+    </div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/services.php">Services</a>
+      <a href="/our-media-brand.php">Our Media Brand</a>
+      <a href="/resources.php">Resources</a>
+      <a href="/contact-us.php">Contact Us</a>
+    </nav>
+  </header>
+
+  <main class="contact-section">
+    <div class="contact-left">
+      <h1>Get in touch with us!</h1>
+      <p>At Faeb Crunch, your success is our top priority. Feel free to reach out with any questions, inquiries, or to kickstart a project. We’re excited to connect with you!</p>
+      <img src="https://faebcrunch.com/call-center-design.png" alt="Contact Illustration" />
+    </div>
+
+    <div class="contact-form-wrapper">
+      <h2>Let’s Connect</h2>
+      <form action="/thank-you.php" method="post" id="faebForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" name="first_name" placeholder="First Name" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" name="last_name" placeholder="Last Name" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Email" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="Phone Number" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea name="message" placeholder="Message"></textarea>
+        </div>
+        <div class="checkbox">
+          <input type="checkbox" required>
+          <label><b>Accept the terms & conditions.</b></label>
+        </div>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-logo">
+      <img src="https://faebcrunch.com/images/fc-logo-header.png" alt="FaebCrunch Logo" />
+    </div>
+    <div class="footer-links">
+      <a href="/privacy-policy.php">Privacy Policy</a> |
+      <a href="/terms.php">Terms & Conditions</a> |
+      <a href="/gdpr.php">GDPR</a> |
+      <a href="/casl.php">CASL</a> |
+      <a href="/ccpa.php">CCPA</a>
+    </div>
+    <div style="margin-top:8px;">&copy; 2025 Faeb Crunch. All rights reserved.</div>
+  </footer>
+
+  <!-- ✅ GOOGLE SHEET CONNECT + REDIRECT SCRIPT -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('faebForm');
+
+      // Replace this with your deployed Google Apps Script Web App URL
+      const WEB_APP_URL = "https://script.google.com/macros/s/const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx1234abcd5678/exec";
+
+      // Must match the secret in your Apps Script
+      const SECRET = "faebcrunch_2025_secret_key_12345";
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const fd = new FormData(form);
+        fd.append('_secret', SECRET);
+        fd.append('source', window.location.href);
+
+        fetch(WEB_APP_URL, { method: 'POST', body: fd })
+          .then(r => r.json())
+          .then(res => {
+            if (res.status === 'success') {
+              // Redirect after success
+              window.location.href = form.action;
+            } else {
+              alert('Error saving your message. Please try again.');
+              console.error(res);
+            }
+          })
+          .catch(err => {
+            alert('Network error. Please try again.');
+            console.error(err);
+          });
+      });
+    });
+  </script>
+</body>
+</html>
